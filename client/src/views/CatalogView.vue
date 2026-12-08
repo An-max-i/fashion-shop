@@ -1,0 +1,152 @@
+<script setup>
+import { ref, onMounted, computed } from 'vue'
+import axios from 'axios'
+import AppHeader from '@/components/AppHeader.vue'
+import AppFooter from '@/components/AppFooter.vue'
+
+const products = ref([])
+const loading = ref(true)
+const selectedCategory = ref('all')
+const searchQuery = ref('')
+const sortBy = ref('default')
+
+const categories = [
+  { id: 'all', label: 'All Clothes' },
+  { id: 'hoodies', label: 'Hoodies' },
+  { id: 'coats', label: 'Coats & Parkas' },
+  { id: 'tees', label: 'Tees & T-Shirts' },
+  { id: 'trending', label: 'Trending' },
+  { id: 'budget', label: 'Under $40' },
+]
+
+const filteredProducts = computed(() => {
+  const list = products.value.filter((item) => {
+    const matchesCategory =
+      selectedCategory.value === 'all' || item.category === selectedCategory.value
+    const matchesSearch = item.title.toLowerCase().includes(searchQuery.value.trim().toLowerCase())
+    return matchesCategory && matchesSearch
+  })
+
+  if (sortBy.value === 'price_asc') {
+    return [...list].sort((a, b) => a.price - b.price)
+  }
+  if (sortBy.value === 'price_desc') {
+    return [...list].sort((a, b) => b.price - a.price)
+  }
+  return list
+})
+
+onMounted(async () => {
+  try {
+    const { data } = await axios.get('http://localhost:5000/api/products')
+    products.value = data
+  } catch (err) {
+    console.error(err)
+  } finally {
+    loading.value = false
+  }
+})
+</script>
+
+<template>
+  <AppHeader />
+
+  <main class="mx-auto min-h-[60vh] max-w-6xl px-6 py-10">
+    <div class="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
+      <div>
+        <h1 class="text-4xl font-black tracking-tight">CATALOGUE</h1>
+        <p class="mt-1 text-sm text-neutral-500">Найдено моделей: {{ filteredProducts.length }}</p>
+      </div>
+
+      <input
+        v-model="searchQuery"
+        type="text"
+        placeholder="Поиск по названию..."
+        class="w-full rounded-xl border border-neutral-300 px-4 py-3 text-sm outline-none focus:border-black md:w-72"
+      />
+
+      <div class="flex flex-wrap gap-3">
+        <input
+          v-model="searchQuery"
+          type="text"
+          placeholder="Поиск по названию..."
+          class="w-full rounded-xl border border-neutral-300 px-4 py-3 text-sm outline-none focus:border-black sm:w-64"
+        />
+        <select
+          v-model="sortBy"
+          class="rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm font-medium outline-none focus:border-black"
+        >
+          <option value="default">По умолчанию</option>
+          <option value="price_asc">Цена: по возрастанию</option>
+          <option value="price_desc">Цена: по убыванию</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Фильтры по категориям -->
+    <div class="mb-10 flex flex-wrap gap-3">
+      <button
+        v-for="cat in categories"
+        :key="cat.id"
+        @click="selectedCategory = cat.id"
+        :class="
+          selectedCategory === cat.id
+            ? 'bg-black text-white'
+            : 'bg-[#F4F6F5] text-black hover:bg-[#EBD96B]'
+        "
+        class="rounded-full px-5 py-2.5 text-xs font-bold tracking-wider uppercase transition"
+      >
+        {{ cat.label }}
+      </button>
+    </div>
+
+    <p v-if="loading" class="py-20 text-center text-lg">Загрузка каталога...</p>
+
+    <div
+      v-else-if="!filteredProducts.length"
+      class="rounded-3xl bg-[#F4F6F5] py-16 text-center text-neutral-600"
+    >
+      По вашему запросу ничего не найдено
+    </div>
+
+    <div v-else class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3">
+      <article
+        v-for="item in filteredProducts"
+        :key="item._id"
+        @click="$router.push('/product/' + item._id)"
+        class="group cursor-pointer transition hover:-translate-y-1"
+      >
+        <div
+          class="mb-4 flex h-80 flex-col justify-between rounded-2xl bg-[#F4F6F5] p-6 transition group-hover:bg-[#EBD96B]/30"
+        >
+          <span class="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold uppercase">
+            {{ item.category }}
+          </span>
+          <div class="my-auto text-center">
+            <div
+              class="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#EBD96B] text-2xl font-black"
+            >
+              {{ item.title[0] }}
+            </div>
+            <p class="text-xs font-bold tracking-widest text-neutral-500 uppercase">
+              {{ item.category }}
+            </p>
+          </div>
+          <span class="text-right text-xs font-bold text-black">${{ item.price }}</span>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-semibold text-black">{{ item.title }}</h3>
+            <p class="text-sm text-neutral-500">
+              Explore Now! • <span class="font-semibold text-black">${{ item.price }}</span>
+            </p>
+          </div>
+          <span class="text-2xl text-neutral-500 transition group-hover:translate-x-1">→</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <AppFooter />
+</template>
