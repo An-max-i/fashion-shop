@@ -199,6 +199,15 @@ app.post('/api/login', async (req, res) => {
     res.status(500).json({ message: 'Ошибка сервера при входе' });
   }
 });
+    // 13. Получить список всех подписчиков на рассылку (для админки)
+app.get('/api/subscribers', async (req, res) => {
+  try {
+    const subscribers = await Subscriber.find().sort({ createdAt: -1 });
+    res.json(subscribers);
+  } catch (err) {
+    res.status(500).json({ message: 'Ошибка при получении подписчиков' });
+  }
+});
 
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/fashion-shop';
