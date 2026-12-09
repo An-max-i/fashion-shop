@@ -50,12 +50,13 @@ const logout = () => {
         >
           FAVOURITE ({{ favs.count }})
         </RouterLink>
-        <RouterLink
-          to="/"
+                <RouterLink
+          to="/lifestyle"
           class="hidden text-sm font-medium tracking-wider transition hover:opacity-60 md:inline"
         >
           LIFESTYLE
         </RouterLink>
+
 
         <RouterLink
           to="/cart"

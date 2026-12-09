@@ -6,6 +6,7 @@ import Product from './models/Product.js';
 import Subscriber from './models/Subscriber.js';
 import Order from './models/Order.js';
 import User from './models/User.js';
+import Article from './models/Article.js';
 
 
 const app = express();
@@ -228,6 +229,72 @@ app.delete('/api/orders/:id', async (req, res) => {
     res.status(500).json({ message: 'Ошибка при удалении заказа' });
   }
 });
+
+// 16. Получить все статьи лукбука (если база пуста — создаём 3 стартовые)
+app.get('/api/articles', async (req, res) => {
+  try {
+    let articles = await Article.find().sort({ createdAt: -1 });
+    if (articles.length === 0) {
+      articles = await Article.insertMany([
+        {
+          tag: 'STREETWEAR GUIDE',
+          title: 'Городской комфорт: как носить оверсайз худи этой осенью',
+          description: 'Объёмные силуэты, мягкий хлопок и многослойность. Сочетайте яркие худи с базовыми футболками и свободными брюками карго для расслабленного дневного образа.',
+          image: '/images/01.jpg',
+          readTime: '3 мин чтения'
+        },
+        {
+          tag: 'OUTERWEAR TRENDS',
+          title: 'Лёгкие парки и тренчи: защита от ветра без потери стиля',
+          description: 'Верхняя одежда перестала быть просто практичной — в этом сезоне в моде пастельные оттенки, лавандовый деним и минималистичный крой.',
+          image: '/images/02.jpg',
+          readTime: '4 мин чтения'
+        },
+        {
+          tag: 'CAPSULE WARDROBE',
+          title: 'Базовый гардероб на каждый день: 5 вещей, которые сочетаются со всем',
+          description: 'Белая хлопковая футболка, лонгслив в рубчик и вместительный шоппер — основа капсулы, которая экономит время по утрам.',
+          image: '/images/03.jpg',
+          readTime: '5 мин чтения'
+        }
+      ]);
+    }
+    res.json(articles);
+  } catch (err) {
+    res.status(500).json({ message: 'Ошибка при получении статей' });
+  }
+});
+
+// 17. Добавить новую статью лукбука
+app.post('/api/articles', async (req, res) => {
+  try {
+    const { tag, title, description, image, readTime } = req.body;
+    if (!title || !description) {
+      return res.status(400).json({ message: 'Заполните заголовок и текст статьи' });
+    }
+    const article = await Article.create({
+      tag: tag || 'STYLE GUIDE',
+      title,
+      description,
+      image: image || '/images/01.jpg',
+      readTime: readTime || '3 мин чтения'
+    });
+    res.status(201).json(article);
+  } catch (err) {
+    res.status(500).json({ message: 'Ошибка при создании статьи' });
+  }
+});
+
+// 18. Удалить статью лукбука
+app.delete('/api/articles/:id', async (req, res) => {
+  try {
+    await Article.findByIdAndDelete(req.params.id);
+    res.json({ message: 'Статья удалена' });
+  } catch (err) {
+    res.status(500).json({ message: 'Ошибка при удалении статьи' });
+  }
+});
+
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/fashion-shop';
 
