@@ -3,7 +3,9 @@ import { ref, onMounted, computed } from 'vue'
 import axios from 'axios'
 import AppHeader from '@/components/AppHeader.vue'
 import AppFooter from '@/components/AppFooter.vue'
+import { useFavouritesStore } from '@/stores/favourites'
 
+const favs = useFavouritesStore()
 const products = ref([])
 const loading = ref(true)
 const selectedCategory = ref('all')
@@ -23,7 +25,9 @@ const filteredProducts = computed(() => {
   const list = products.value.filter((item) => {
     const matchesCategory =
       selectedCategory.value === 'all' || item.category === selectedCategory.value
-    const matchesSearch = item.title.toLowerCase().includes(searchQuery.value.trim().toLowerCase())
+    const matchesSearch = item.title
+      .toLowerCase()
+      .includes(searchQuery.value.trim().toLowerCase())
     return matchesCategory && matchesSearch
   })
 
@@ -35,6 +39,10 @@ const filteredProducts = computed(() => {
   }
   return list
 })
+
+const handleImgError = (e) => {
+  e.target.src = '/images/01.jpg'
+}
 
 onMounted(async () => {
   try {
@@ -58,13 +66,6 @@ onMounted(async () => {
         <p class="mt-1 text-sm text-neutral-500">Найдено моделей: {{ filteredProducts.length }}</p>
       </div>
 
-      <input
-        v-model="searchQuery"
-        type="text"
-        placeholder="Поиск по названию..."
-        class="w-full rounded-xl border border-neutral-300 px-4 py-3 text-sm outline-none focus:border-black md:w-72"
-      />
-
       <div class="flex flex-wrap gap-3">
         <input
           v-model="searchQuery"
@@ -83,7 +84,6 @@ onMounted(async () => {
       </div>
     </div>
 
-    <!-- Фильтры по категориям -->
     <div class="mb-10 flex flex-wrap gap-3">
       <button
         v-for="cat in categories"
@@ -116,23 +116,26 @@ onMounted(async () => {
         @click="$router.push('/product/' + item._id)"
         class="group cursor-pointer transition hover:-translate-y-1"
       >
-        <div
-          class="mb-4 flex h-80 flex-col justify-between rounded-2xl bg-[#F4F6F5] p-6 transition group-hover:bg-[#EBD96B]/30"
-        >
-          <span class="w-fit rounded-full bg-white px-3 py-1 text-xs font-bold uppercase">
-            {{ item.category }}
-          </span>
-          <div class="my-auto text-center">
-            <div
-              class="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#EBD96B] text-2xl font-black"
-            >
-              {{ item.title[0] }}
-            </div>
-            <p class="text-xs font-bold tracking-widest text-neutral-500 uppercase">
+        <div class="relative mb-4 h-96 overflow-hidden rounded-2xl bg-[#F4F6F5]">
+          <img
+            :src="item.image || '/images/01.jpg'"
+            :alt="item.title"
+            @error="handleImgError"
+            class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          />
+
+          <div class="absolute top-4 right-4 left-4 flex items-center justify-between">
+            <span class="rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase backdrop-blur-xs">
               {{ item.category }}
-            </p>
+            </span>
+            <button
+              @click.stop="favs.toggleFavourite(item)"
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-base shadow-xs backdrop-blur-xs transition hover:scale-110"
+              title="В избранное"
+            >
+              {{ favs.isFavourite(item._id) ? '❤️' : '🤍' }}
+            </button>
           </div>
-          <span class="text-right text-xs font-bold text-black">${{ item.price }}</span>
         </div>
 
         <div class="flex items-center justify-between">

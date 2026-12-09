@@ -4,7 +4,8 @@ import ProductView from '../views/ProductView.vue'
 import CartView from '../views/CartView.vue'
 import CatalogView from '../views/CatalogView.vue'
 import AdminView from '../views/AdminView.vue'
-import AuthViem from '../views/AuthViem.vue'
+import AuthView from '../views/AuthView.vue'
+import FavouritesView from '../views/FavouritesView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -14,7 +15,8 @@ const router = createRouter({
     { path: '/product/:id', name: 'product', component: ProductView },
     { path: '/cart', name: 'cart', component: CartView },
     { path: '/admin', name: 'admin', component: AdminView },
-    { path: '/auth', name: 'auth', component: AuthViem },
+    { path: '/auth', name: 'auth', component: AuthView },
+    { path: '/favourites', name: 'favourites', component: FavouritesView },
   ],
 })
 

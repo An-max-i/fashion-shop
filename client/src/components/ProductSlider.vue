@@ -6,14 +6,12 @@ import { useFavouritesStore } from '@/stores/favourites'
 const props = defineProps({
   title: { type: String, required: true },
   items: { type: Array, default: () => [] },
-  bgCard: { type: String, default: 'bg-[#F4F6F5]' },
 })
 
 const router = useRouter()
 const favs = useFavouritesStore()
 const currentIndex = ref(0)
 
-// Показываем 3 карточки за раз, закольцованно по кругу
 const visibleItems = computed(() => {
   const total = props.items.length
   if (total === 0) return []
@@ -36,6 +34,10 @@ const nextSlide = () => {
   const total = props.items.length
   if (total === 0) return
   currentIndex.value = (currentIndex.value + 1) % total
+}
+
+const handleImgError = (e) => {
+  e.target.src = '/images/01.jpg'
 }
 </script>
 
@@ -68,7 +70,6 @@ const nextSlide = () => {
       </div>
     </div>
 
-    <!-- Сетка из 3 активных карточек -->
     <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
       <article
         v-for="item in visibleItems"
@@ -76,34 +77,26 @@ const nextSlide = () => {
         @click="router.push('/product/' + item._id)"
         class="group cursor-pointer transition duration-200 hover:-translate-y-1"
       >
-        <div
-          :class="bgCard"
-          class="mb-4 flex h-96 flex-col justify-between rounded-2xl p-6 transition group-hover:bg-[#EBD96B]/40"
-        >
-          <div class="flex items-center justify-between">
-            <span class="rounded-full bg-white px-3 py-1 text-xs font-bold uppercase shadow-xs">
+        <div class="relative mb-4 h-96 overflow-hidden rounded-2xl bg-[#F4F6F5]">
+          <img
+            :src="item.image || '/images/01.jpg'"
+            :alt="item.title"
+            @error="handleImgError"
+            class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          />
+
+          <div class="absolute top-4 right-4 left-4 flex items-center justify-between">
+            <span class="rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase backdrop-blur-xs">
               {{ item.category }}
             </span>
             <button
               @click.stop="favs.toggleFavourite(item)"
-              class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-base shadow-xs transition hover:scale-110"
+              class="flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-base shadow-xs backdrop-blur-xs transition hover:scale-110"
               title="В избранное"
             >
               {{ favs.isFavourite(item._id) ? '❤️' : '🤍' }}
             </button>
           </div>
-
-          <div class="my-auto text-center">
-            <div
-              class="mx-auto mb-3 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#EBD96B] text-2xl font-black"
-            >
-              {{ item.title[0] }}
-            </div>
-            <p class="text-xs font-bold tracking-widest text-neutral-500 uppercase">
-              {{ item.category }} collection
-            </p>
-          </div>
-          <span class="text-right text-xs font-bold text-black">${{ item.price }}</span>
         </div>
 
         <div class="flex items-center justify-between">
@@ -119,4 +112,3 @@ const nextSlide = () => {
     </div>
   </div>
 </template>
-

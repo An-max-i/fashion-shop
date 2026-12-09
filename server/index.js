@@ -49,25 +49,25 @@ app.get('/api/seed', async (req, res) => {
     await Product.deleteMany({});
     const sampleProducts = [
       // Hoodies
-      { title: 'Orange Oversize Hoodie', price: 45, category: 'hoodies', image: 'hoodie-1', tag: 'new_arrival' },
-      { title: 'Classic Black Sweatshirt', price: 52, category: 'hoodies', image: 'hoodie-2', tag: 'regular' },
-      { title: 'Cream Zip-Up Hoodie', price: 58, category: 'hoodies', image: 'hoodie-3', tag: 'regular' },
+      { title: 'Orange Oversize Hoodie', price: 45, category: 'hoodies', image: '/images/01.jpg', tag: 'new_arrival' },
+      { title: 'Classic Black Sweatshirt', price: 52, category: 'hoodies', image: '/images/02.jpg', tag: 'regular' },
+      { title: 'Cream Zip-Up Hoodie', price: 58, category: 'hoodies', image: '/images/03.jpg', tag: 'regular' },
       // Coats & Parkas
-      { title: 'Lavender Denim Jacket', price: 89, category: 'coats', image: 'coat-1', tag: 'new_arrival' },
-      { title: 'Beige Trench Coat', price: 120, category: 'coats', image: 'coat-2', tag: 'regular' },
-      { title: 'Winter Urban Parka', price: 135, category: 'coats', image: 'coat-3', tag: 'regular' },
+      { title: 'Lavender Denim Jacket', price: 89, category: 'coats', image: '/images/02.jpg', tag: 'new_arrival' },
+      { title: 'Beige Trench Coat', price: 120, category: 'coats', image: '/images/01.jpg', tag: 'regular' },
+      { title: 'Winter Urban Parka', price: 135, category: 'coats', image: '/images/03.jpg', tag: 'regular' },
       // Tees & T-Shirts
-      { title: 'Basic White Cotton Tee', price: 25, category: 'tees', image: 'tee-1', tag: 'new_arrival' },
-      { title: 'Graphic Print T-Shirt', price: 32, category: 'tees', image: 'tee-2', tag: 'regular' },
-      { title: 'Striped Summer Top', price: 28, category: 'tees', image: 'tee-3', tag: 'budget' },
+      { title: 'Basic White Cotton Tee', price: 25, category: 'tees', image: '/images/03.jpg', tag: 'new_arrival' },
+      { title: 'Graphic Print T-Shirt', price: 32, category: 'tees', image: '/images/01.jpg', tag: 'regular' },
+      { title: 'Striped Summer Top', price: 28, category: 'tees', image: '/images/02.jpg', tag: 'budget' },
       // Trending
-      { title: 'Trending on Instagram Set', price: 60, category: 'trending', image: 'trend-1', tag: 'young_favourite' },
-      { title: 'Retro Sunglasses & Denim', price: 68, category: 'trending', image: 'trend-2', tag: 'regular' },
-      { title: 'Street Style Cargo Pants', price: 74, category: 'trending', image: 'trend-3', tag: 'regular' },
+      { title: 'Trending on Instagram', price: 60, category: 'trending', image: '/images/favorite 01.jpg', tag: 'young_favourite' },
+      { title: 'Retro Sunglasses & Denim', price: 68, category: 'trending', image: '/images/01.jpg', tag: 'regular' },
+      { title: 'Street Style Cargo Pants', price: 74, category: 'trending', image: '/images/02.jpg', tag: 'regular' },
       // Under $40 (Budget)
-      { title: 'All Under $40 Collection', price: 35, category: 'budget', image: 'budget-1', tag: 'young_favourite' },
-      { title: 'Minimalist Canvas Tote', price: 19, category: 'budget', image: 'budget-2', tag: 'regular' },
-      { title: 'Everyday Ribbed Longsleeve', price: 38, category: 'budget', image: 'budget-3', tag: 'regular' }
+      { title: 'All Under $40', price: 35, category: 'budget', image: '/images/favourite 02.jpg', tag: 'young_favourite' },
+      { title: 'Minimalist Canvas Tote', price: 19, category: 'budget', image: '/images/03.jpg', tag: 'regular' },
+      { title: 'Everyday Ribbed Longsleeve', price: 38, category: 'budget', image: '/images/01.jpg', tag: 'regular' }
     ];
     const created = await Product.insertMany(sampleProducts);
     res.json({ message: 'База наполнилась!', count: created.length });
