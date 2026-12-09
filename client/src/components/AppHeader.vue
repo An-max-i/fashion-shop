@@ -39,7 +39,7 @@ const logout = () => {
           CATALOGUE
         </RouterLink>
         <RouterLink
-          to="/catalog"
+          to="/fashion"
           class="hidden text-sm font-medium tracking-wider transition hover:opacity-60 md:inline"
         >
           FASHION

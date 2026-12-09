@@ -8,6 +8,7 @@ import AuthView from '../views/AuthView.vue'
 import FavouritesView from '../views/FavouritesView.vue'
 import ProfileView from '../views/ProfileView.vue'
 import LifestyieView from '@/views/LifestyieView.vue'
+import FashionView from '@/views/FashionvView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,7 +21,10 @@ const router = createRouter({
     { path: '/auth', name: 'auth', component: AuthView },
     { path: '/favourites', name: 'favourites', component: FavouritesView },
     { path: '/profile', name: 'profile', component: ProfileView},
-    { path: '/Lifestyle', name: 'lifesty', component: LifestyieView},
+    { path: '/lifestyle', name: 'lifestyle', component: LifestyieView},
+    { path: '/fashion', name: 'fashion', component: FashionView },
+
+
   ],
 })
 
