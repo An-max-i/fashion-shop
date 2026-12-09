@@ -1,36 +1,30 @@
-# 👋 Привет! Я Андрей Матвеев (Fullstack / Backend Developer)
+# 👋 Привет! Я Андрей Матвеев
+### Fullstack / Backend Developer
 
 Разрабатываю современные веб-приложения, REST API и фуллстек-сервисы с нуля. Люблю чистую архитектуру, продуманный интерфейс и постоянно прокачиваю навыки в веб-разработке.
 
-* 🌍 Локация: **Новосибирск, Россия**
-* 🚀 Основной стек: **MEVN (MongoDB, Express, Vue 3, Node.js)**
-* 💡 Сейчас развиваю: **коммерческие e-commerce платформы и CMS-панели**
+* 🌍 **Локация:** Новосибирск, Россия
+* 🚀 **Основной стек:** MEVN (`MongoDB`, `Express`, `Vue 3`, `Node.js`)
+* 💡 **Фокус:** коммерческие e-commerce платформы, REST API и CMS-панели
 
 ---
 
 ### 🛠 Технологический стек
 
-**Backend & Databases:**  
-![Node.js](https://shields.io)
-![Express.js](https://shields.io)
-![MongoDB](https://shields.io)
-![Docker](https://shields.io)
-
-**Frontend:**  
-![Vue.js](https://shields.io)
-![JavaScript](https://shields.io)
-![Tailwind CSS](https://shields.io)
-![HTML5](https://shields.io)
-![CSS3](https://shields.io)
-
-**Инструменты:**  
-![Git](https://shields.io)
-![GitHub](https://shields.io)
-![VS Code](https://shields.io)
+| Направление | Технологии и инструменты |
+| :--- | :--- |
+| **Backend & БД** | `Node.js` • `Express.js` • `MongoDB` • `Mongoose` • `REST API` |
+| **Frontend** | `Vue 3` • `Pinia` • `Vue Router` • `Tailwind CSS` • `JavaScript (ES6+)` • `HTML5 / CSS3` |
+| **DevOps & Tools** | `Docker` • `Git` • `GitHub` • `Vite` • `VS Code` |
 
 ---
 
 ### 🔥 Главный проект в портфолио
 
-* **[◆ FASHION SHOP — Fullstack E-Commerce & CMS](https://github.com)**  
-  Полноценный интернет-магазин одежды на **Vue 3 + Pinia + Tailwind CSS** и **Node.js + Express + MongoDB**. Включает витрину со слайдером, каталог с фильтрацией и сортировкой, корзину, авторизацию, личный кабинет покупателя и встроенную админ-панель для управления товарами, заказами, подписчиками и журналом Lifestyle.
+#### ◆ FASHION SHOP — Fullstack E-Commerce & CMS
+> Полноценный интернет-магазин одежды с витриной, интерактивным слайдером, каталогом, корзиной, личным кабинетом покупателя и встроенной CMS-админкой.
+
+* **Что реализовано:**
+  * Клиентская часть на **Vue 3 (Composition API) + Pinia + Tailwind CSS**
+  * Серверное API на **Node.js + Express** (18 эндпоинтов) и база данных **MongoDB** в контейнере **Docker**
+  * Полноценная админ-панель для управления товарами, заказами, подписчиками и журналом Lifestyle
