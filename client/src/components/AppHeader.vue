@@ -67,13 +67,18 @@ const logout = () => {
         </RouterLink>
 
         <div v-if="currentUser" class="flex items-center gap-3">
-          <span class="rounded-md bg-[#EBD96B] px-3 py-2 text-xs font-black uppercase">
+          <RouterLink
+            to="/profile"
+            class="rounded-md bg-[#EBD96B] px-3 py-2 text-xs font-black uppercase transition hover:opacity-80"
+            title="Перейти в личный кабинет"
+          >
             {{ currentUser.name }}
-          </span>
+          </RouterLink>
           <button @click="logout" class="text-xs font-bold text-neutral-500 hover:text-black">
             Выйти
           </button>
         </div>
+
 
         <RouterLink
           v-else

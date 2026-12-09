@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import axios from 'axios'
 import AppHeader from '@/components/AppHeader.vue'
@@ -40,6 +40,15 @@ const handleCheckout = async () => {
     submitting.value = false
   }
 }
+
+onMounted(() => {
+  const saved = localStorage.getItem('fashion_user')
+  if (saved) {
+    const user = JSON.parse(saved)
+    customerName.value = user.name
+  }
+})
+
 </script>
 
 <template>
