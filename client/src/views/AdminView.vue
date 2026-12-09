@@ -69,6 +69,16 @@ const handleDeleteProduct = async (id) => {
   }
 }
 
+const handleDeleteOrder = async (id) => {
+  try {
+    await axios.delete(`http://localhost:5000/api/orders/${id}`)
+    orders.value = orders.value.filter((o) => o._id !== id)
+  } catch (err) {
+    alert('Не удалось удалить заказ')
+  }
+}
+
+
 const markOrderCompleted = async (order) => {
   try {
     const { data } = await axios.patch(`http://localhost:5000/api/orders/${order._id}`, {
@@ -79,6 +89,16 @@ const markOrderCompleted = async (order) => {
     alert('Ошибка обновления статуса')
   }
 }
+
+const handleDeleteSubscriber = async (id) => {
+  try {
+    await axios.delete(`http://localhost:5000/api/subscribers/${id}`)
+    subscribers.value = subscribers.value.filter((s) => s._id !== id)
+  } catch (err) {
+    alert('Не удалось удалить подписчика')
+  }
+}
+
 
 onMounted(loadData)
 </script>
@@ -230,6 +250,16 @@ onMounted(loadData)
           </div>
 
           <div class="flex items-center gap-4">
+           
+            <button
+              v-if="order.status !== 'completed'"
+              @click="markOrderCompleted(order)"
+              class="rounded-lg bg-black px-4 py-2 text-xs font-semibold text-white hover:bg-neutral-800"
+            >
+              Отметить выполненным
+            </button>
+
+                      <div class="flex items-center gap-3">
             <span
               :class="
                 order.status === 'completed'
@@ -247,6 +277,15 @@ onMounted(loadData)
             >
               Отметить выполненным
             </button>
+            <button
+              @click="handleDeleteOrder(order._id)"
+              class="rounded-lg bg-red-50 px-4 py-2 text-xs font-bold text-red-600 transition hover:bg-red-100"
+            >
+              Удалить
+            </button>
+          </div>
+
+
           </div>
         </div>
 
@@ -261,22 +300,26 @@ onMounted(loadData)
     </div>
 
     <!-- ВКЛАДКА 3: ПОДПИСЧИКИ -->
-    <div v-else class="space-y-3">
-      <div v-if="!subscribers.length" class="rounded-3xl bg-[#F4F6F5] p-12 text-center text-neutral-500">
-        Пока нет ни одного подписчика
-      </div>
-
-      <div
+        <div
         v-for="sub in subscribers"
         :key="sub._id"
-        class="flex items-center justify-between rounded-2xl border border-neutral-200 px-6 py-4"
+        class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-neutral-200 px-6 py-4"
       >
-        <span class="font-bold text-black">{{ sub.email }}</span>
-        <span class="text-xs font-semibold text-neutral-400">
-          {{ new Date(sub.createdAt).toLocaleDateString('ru-RU') }}
-        </span>
+        <div>
+          <span class="font-bold text-black">{{ sub.email }}</span>
+          <span class="ml-3 text-xs font-semibold text-neutral-400">
+            {{ new Date(sub.createdAt).toLocaleDateString('ru-RU') }}
+          </span>
+        </div>
+
+        <button
+          @click="handleDeleteSubscriber(sub._id)"
+          class="rounded-lg bg-red-50 px-4 py-2 text-xs font-bold text-red-600 transition hover:bg-red-100"
+        >
+          Удалить
+        </button>
       </div>
-    </div>
+
   </main>
 
   <AppFooter />

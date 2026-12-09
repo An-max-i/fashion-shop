@@ -209,6 +209,25 @@ app.get('/api/subscribers', async (req, res) => {
   }
 });
 
+// 14. Удалить подписчика по ID
+app.delete('/api/subscribers/:id', async (req, res) => {
+  try {
+    await Subscriber.findByIdAndDelete(req.params.id);
+    res.json({ message: 'Подписчик удалён' });
+  } catch (err) {
+    res.status(500).json({ message: 'Ошибка при удалении подписчика' });
+  }
+});
+
+// 15. Удалить заказ по ID
+app.delete('/api/orders/:id', async (req, res) => {
+  try {
+    await Order.findByIdAndDelete(req.params.id);
+    res.json({ message: 'Заказ удалён' });
+  } catch (err) {
+    res.status(500).json({ message: 'Ошибка при удалении заказа' });
+  }
+});
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/fashion-shop';
 
