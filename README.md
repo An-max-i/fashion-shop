@@ -28,3 +28,14 @@
   * Клиентская часть на **Vue 3 (Composition API) + Pinia + Tailwind CSS**
   * Серверное API на **Node.js + Express** (18 эндпоинтов) и база данных **MongoDB** в контейнере **Docker**
   * Полноценная админ-панель для управления товарами, заказами, подписчиками и журналом Lifestyle
+* **Репозиторий проекта:** [https://github.com](https://github.com)
+
+---
+
+### 📫 Контакты и сотрудничество
+
+Открыт к интересным проектам, стажировкам и задачам по разработке на **Node.js**, **Express**, **MongoDB** и **Vue 3**:
+
+* 💼 **GitHub:** [@Andrey-dev-nsk](https://github.com)
+* ✈️ **VK:** `https://vk.ru/id682282984`
+* 📧 **Email:** `andrejmatveev579@gmail.com.com`
