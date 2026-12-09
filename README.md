@@ -38,4 +38,4 @@
 
 * 💼 **GitHub:** [@Andrey-dev-nsk](https://github.com)
 * ✈️ **VK:** `https://vk.ru/id682282984`
-* 📧 **Email:** `andrejmatveev579@gmail.com.com`
+* 📧 **Email:** `andrejmatveev579@gmail.com`
